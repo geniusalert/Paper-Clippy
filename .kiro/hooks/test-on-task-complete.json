@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test completed spec tasks",
+      "trigger": "PostTaskExec",
+      "description": "Runs the workspace test suite after a spec task is marked complete.",
+      "action": {
+        "type": "command",
+        "command": "pnpm test",
+        "timeout": 180
+      }
+    }
+  ]
+}

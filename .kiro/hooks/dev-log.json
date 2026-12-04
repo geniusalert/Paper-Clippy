@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Offer development log entry",
+      "trigger": "Stop",
+      "description": "Offers an explicit, reviewable development evidence entry at the end of a session.",
+      "action": {
+        "type": "agent",
+        "prompt": "Ask the user whether this session produced judging evidence worth recording. Only with explicit approval, append a dated factual entry to docs/dev-log.md. Do not claim tests, Kiro surfaces, hooks, MCP calls, or outcomes that were not actually observed."
+      }
+    }
+  ]
+}

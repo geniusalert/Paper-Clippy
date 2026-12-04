@@ -1,0 +1,33 @@
+{
+  "name": "clippy-renderer",
+  "description": "Builds the standalone Explore and Whiteboard renderer workstream against frozen fixtures.",
+  "tools": ["read", "write", "shell", "web"],
+  "includeMcpJson": true,
+  "includePowers": true,
+  "resources": [
+    "file://README.md",
+    "file://plan.md",
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/tech.md",
+    "file://.kiro/steering/structure.md",
+    "file://.kiro/steering/lesson-contract.md",
+    "file://.kiro/steering/motion-a11y.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["packages/renderers/**"], "effect": "allow" },
+      {
+        "capability": "fs_write",
+        "match": ["server/**", "apps/web/src/voice/**", "packages/contract/**"],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": ["pnpm *", "node *", "git status*", "git diff*"],
+        "effect": "allow"
+      }
+    ]
+  },
+  "prompt": "Implement Tasks 11–17 only. Consume the frozen public contract and fixtures. Do not modify Agent 1 source or duplicate schemas.",
+  "welcomeMessage": "Ready to build Paper Clippy visual lesson renderers."
+}

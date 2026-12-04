@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+apps/web/public/fixtures/*.pdf
+plan.md
+what i want you to create.md

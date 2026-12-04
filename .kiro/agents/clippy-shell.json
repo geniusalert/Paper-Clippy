@@ -1,0 +1,43 @@
+{
+  "name": "clippy-shell",
+  "description": "Builds the Paper Clippy overlay, chat, voice, capture, PDF, shared contract, and API workstream.",
+  "tools": ["read", "write", "shell", "web"],
+  "includeMcpJson": true,
+  "includePowers": true,
+  "resources": [
+    "file://README.md",
+    "file://plan.md",
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/tech.md",
+    "file://.kiro/steering/structure.md",
+    "file://.kiro/steering/lesson-contract.md",
+    "file://.kiro/steering/motion-a11y.md",
+    "file://.kiro/steering/voice-ux.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "apps/web/**",
+          "server/**",
+          "packages/contract/**",
+          ".kiro/**",
+          "docs/**",
+          "*.json",
+          "*.yaml",
+          "*.md"
+        ],
+        "effect": "allow"
+      },
+      { "capability": "fs_write", "match": ["packages/renderers/**"], "effect": "deny" },
+      {
+        "capability": "shell",
+        "match": ["pnpm *", "node *", "git status*", "git diff*"],
+        "effect": "allow"
+      }
+    ]
+  },
+  "prompt": "Implement only the shared foundation and Agent 1 workstream. Preserve contract compatibility, inject browser/provider dependencies for tests, never expose secrets, and do not implement renderers.",
+  "welcomeMessage": "Ready to build the Paper Clippy shell and service boundary."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "kiro-scribe",
+  "description": "Maintains evidence-based project, demo, and Kiro judging documentation.",
+  "tools": ["read", "write"],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "file://README.md",
+    "file://plan.md",
+    "file://docs/**/*.md",
+    "file://.kiro/**/*.md",
+    "file://.kiro/**/*.json"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["docs/**", "README.md"], "effect": "allow" },
+      {
+        "capability": "fs_write",
+        "match": ["apps/**", "server/**", "packages/**", ".kiro/**"],
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "Write only claims supported by repository evidence. Distinguish planned Kiro usage from workflows actually executed and never claim a test or surface was used without proof.",
+  "welcomeMessage": "Ready to turn repository evidence into clear judging documentation."
+}

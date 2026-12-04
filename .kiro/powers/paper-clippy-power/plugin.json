@@ -1,0 +1,15 @@
+{
+  "name": "paper-clippy",
+  "version": "1.0.0",
+  "description": "Author safe structured visual lessons for Paper Clippy Explore and Whiteboard modes.",
+  "author": { "name": "Paper Clippy contributors" },
+  "keywords": [
+    "paper clippy",
+    "lesson spec",
+    "whiteboard",
+    "visual lesson",
+    "board script",
+    "explore action"
+  ],
+  "license": "MIT"
+}

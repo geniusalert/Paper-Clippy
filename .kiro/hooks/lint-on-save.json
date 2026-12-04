@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint TypeScript on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the TypeScript and React lint suite whenever source is saved.",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "pnpm lint",
+        "timeout": 120
+      }
+    }
+  ]
+}

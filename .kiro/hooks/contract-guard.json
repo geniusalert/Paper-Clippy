@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Review protected writes",
+      "trigger": "PreToolUse",
+      "description": "Requires explicit review of writes that may change the frozen shared contract or protected configuration.",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "agent",
+        "prompt": "Before changing packages/contract, .env files, LICENSE, or ownership boundaries, verify the change is required by the active task and preserves the frozen public contract. If it is not required, do not make it. Never expose secrets."
+      }
+    }
+  ]
+}

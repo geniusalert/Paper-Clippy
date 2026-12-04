@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate contract fixtures",
+      "trigger": "PostFileSave",
+      "description": "Revalidates all lesson fixtures after a contract source file changes.",
+      "matcher": "packages[\\\\/]contract[\\\\/].*\\.(ts|json)$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter @paper-clippy/contract test",
+        "timeout": 120
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@paper-clippy/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Manifest V3 shell reserved for the joint integration phase"
+}

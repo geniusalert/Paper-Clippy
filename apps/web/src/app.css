@@ -1,0 +1,137 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #26231f;
+  background: #f4efe4;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+a {
+  color: #4f3f84;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid #d2c5ad;
+  background: rgba(255, 253, 247, 0.92);
+  backdrop-filter: blur(12px);
+}
+.brand {
+  color: #25211a;
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  gap: 18px;
+}
+.reading-surface {
+  width: min(820px, calc(100% - 40px));
+  margin: 52px auto 120px;
+}
+.sample-article {
+  padding: clamp(28px, 6vw, 72px);
+  border: 1px solid #d2c5ad;
+  border-radius: 28px;
+  background: #fffdf7;
+  box-shadow: 0 24px 70px rgba(76, 65, 45, 0.12);
+}
+.sample-article h1 {
+  max-width: 650px;
+  margin: 8px 0 28px;
+  font:
+    700 clamp(40px, 8vw, 72px)/0.98 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.sample-article h2 {
+  margin-top: 44px;
+  font-size: 28px;
+}
+.sample-article p:not(.eyebrow) {
+  max-width: 680px;
+  font:
+    20px/1.8 Georgia,
+    serif;
+}
+.eyebrow {
+  color: #6750a4;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.selection-affordance {
+  position: fixed;
+  z-index: 2147482999;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 21px;
+  background: #6750a4;
+  color: #fff;
+  font-weight: 750;
+  box-shadow: 0 8px 20px rgba(51, 39, 87, 0.3);
+  cursor: pointer;
+}
+.selection-affordance:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.pdf-reader form {
+  padding: 20px;
+  border-radius: 18px;
+  background: #fffdf7;
+}
+.pdf-url-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pdf-url-row input {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.pdf-url-row button {
+  min-height: 44px;
+}
+.pdf-pages article {
+  position: relative;
+  margin: 28px 0;
+  overflow: auto;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+.pdf-pages canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.pdf-text-layer {
+  padding: 18px;
+  border-top: 1px solid #ddd;
+  color: #161616;
+  line-height: 1.7;
+}
+@media (max-width: 620px) {
+  .site-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .site-header nav {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
